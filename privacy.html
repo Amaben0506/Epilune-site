@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Privacy Policy | Epilune</title>
+  <meta name="description" content="Epilune's privacy policy. Your reading life is private by design." />
+  <meta name="theme-color" content="#f7f3fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #f7f4f9;
+      --surface: #fffcff;
+      --surface-tint: #f3eef6;
+      --text-primary: #292431;
+      --text-secondary: #716979;
+      --text-muted: #9f96a5;
+      --text-inverse: #fffaff;
+      --primary: #67546f;
+      --primary-dark: #514158;
+      --primary-light: #8d7897;
+      --wisteria: #c9bbd2;
+      --champagne: #c1a575;
+      --border: rgba(103, 84, 111, 0.15);
+      --border-strong: rgba(103, 84, 111, 0.25);
+      --shadow-button: 0 12px 30px rgba(81, 65, 88, 0.2);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --max-width: 780px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 88% 6%, rgba(201, 187, 210, 0.28), transparent 26rem),
+        linear-gradient(180deg, #faf8fb 0%, #f5f1f7 60%, #eee9f3 100%);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── NAV ── */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 248, 251, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav {
+      width: min(calc(100% - 40px), 1180px);
+      margin-inline: auto;
+      min-height: 72px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text-primary); }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 50%;
+      color: var(--primary); background: rgba(255, 252, 255, 0.78);
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-name { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; letter-spacing: 0.18em; }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text-secondary); font-size: 0.9rem; font-weight: 500;
+      transition: color 160ms;
+    }
+    .nav-back:hover { color: var(--primary); text-decoration: none; }
+    .nav-back svg { width: 16px; height: 16px; }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin-inline: auto;
+      padding: 72px 0 100px;
+    }
+
+    /* ── HEADER ── */
+    .doc-header { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid var(--border); }
+    .doc-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+      color: var(--primary-light); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .doc-eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--wisteria); }
+    .doc-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 500; line-height: 1.05; letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .doc-meta { color: var(--text-muted); font-size: 0.9rem; }
+    .doc-meta strong { color: var(--text-secondary); font-weight: 600; }
+
+    /* ── PRIVACY PROMISE ── */
+    .promise-card {
+      margin-bottom: 56px; padding: 32px 36px;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      background: rgba(255, 252, 255, 0.8);
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .promise-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 14px; background: var(--surface-tint);
+      color: var(--primary);
+    }
+    .promise-icon svg { width: 22px; height: 22px; }
+    .promise-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+    .promise-body { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.7; }
+
+    /* ── TOC ── */
+    .toc {
+      margin-bottom: 56px; padding: 28px 32px;
+      border: 1px solid var(--border); border-radius: 18px;
+      background: rgba(255, 252, 255, 0.65);
+    }
+    .toc-title { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .toc-list li a {
+      color: var(--text-secondary); font-size: 0.95rem;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 160ms;
+    }
+    .toc-list li a:hover { color: var(--primary); text-decoration: none; }
+    .toc-list li a::before { content: ""; width: 14px; height: 1px; background: var(--wisteria); flex-shrink: 0; }
+
+    /* ── CONTENT ── */
+    .doc-content { display: flex; flex-direction: column; gap: 52px; }
+
+    .doc-section { scroll-margin-top: 100px; }
+    .doc-section-title {
+      font-family: var(--serif); font-size: 1.55rem; font-weight: 600;
+      line-height: 1.2; margin-bottom: 20px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .doc-section-number {
+      display: inline-block; margin-right: 10px;
+      color: var(--champagne); font-size: 1rem;
+    }
+
+    .doc-body { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.8; }
+    .doc-body p { margin-bottom: 16px; }
+    .doc-body p:last-child { margin-bottom: 0; }
+    .doc-body strong { color: var(--text-primary); font-weight: 600; }
+    .doc-body a { color: var(--primary); }
+
+    .doc-list {
+      list-style: none; margin: 16px 0; display: flex; flex-direction: column; gap: 10px;
+    }
+    .doc-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      color: var(--text-secondary); font-size: 0.97rem; line-height: 1.7;
+    }
+    .doc-list li::before {
+      content: "✦"; color: var(--champagne); font-size: 0.65rem;
+      flex-shrink: 0; margin-top: 6px;
+    }
+
+    .doc-sub-title {
+      font-weight: 700; font-size: 1rem; color: var(--text-primary);
+      margin: 28px 0 10px;
+    }
+
+    .highlight-box {
+      margin: 24px 0; padding: 22px 26px;
+      border: 1px solid var(--border); border-left: 3px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      background: rgba(255, 252, 255, 0.7);
+    }
+    .highlight-box p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; margin: 0; }
+    .highlight-box strong { color: var(--text-primary); }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      margin-top: 64px; padding: 40px;
+      border: 1px solid var(--border); border-radius: 22px;
+      background: rgba(255, 252, 255, 0.72);
+      text-align: center;
+    }
+    .contact-ornament { color: var(--champagne); font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0.3em; margin-bottom: 20px; }
+    .contact-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 12px; }
+    .contact-body { color: var(--text-secondary); font-size: 0.97rem; line-height: 1.75; max-width: 480px; margin: 0 auto 28px; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 52px; padding: 0 28px;
+      border-radius: var(--radius-pill);
+      color: var(--text-inverse);
+      background: var(--primary);
+      box-shadow: var(--shadow-button);
+      font-weight: 600; font-size: 0.97rem;
+      transition: background 160ms, transform 160ms;
+    }
+    .contact-btn:hover { background: var(--primary-dark); transform: translateY(-2px); text-decoration: none; }
+    .contact-btn svg { width: 17px; height: 17px; }
+
+    /* ── FOOTER ── */
+    .doc-footer {
+      margin-top: 80px; padding-top: 32px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      color: var(--text-muted); font-size: 0.84rem;
+    }
+    .doc-footer-links { display: flex; gap: 20px; }
+    .doc-footer-links a { color: var(--text-muted); transition: color 160ms; }
+    .doc-footer-links a:hover { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .promise-card { flex-direction: column; gap: 14px; }
+      .page-wrap { padding: 48px 0 72px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="/" class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </div>
+      <span class="brand-name">EPILUNE</span>
+    </a>
+    <a href="/" class="nav-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
+      Back to home
+    </a>
+  </nav>
+</header>
+
+<main class="page-wrap">
+
+  <!-- Header -->
+  <div class="doc-header">
+    <div class="doc-eyebrow">Legal</div>
+    <h1 class="doc-title">Privacy Policy</h1>
+    <p class="doc-meta">
+      <strong>Effective date:</strong> June 1, 2025 &nbsp;·&nbsp;
+      <strong>Last updated:</strong> June 1, 2025
+    </p>
+  </div>
+
+  <!-- Privacy promise -->
+  <div class="promise-card">
+    <div class="promise-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div>
+      <div class="promise-title">Epilune is private by design</div>
+      <div class="promise-body">
+        Your reflections, quotes, and reading memories are yours alone. We do not sell your data, show you ads, or share your reading life with third parties. This policy explains exactly what we collect, why we collect it, and how you stay in control.
+      </div>
+    </div>
+  </div>
+
+  <!-- Table of contents -->
+  <nav class="toc" aria-label="Table of contents">
+    <div class="toc-title">In this policy</div>
+    <ol class="toc-list">
+      <li><a href="#who-we-are">Who we are</a></li>
+      <li><a href="#what-we-collect">What information we collect</a></li>
+      <li><a href="#how-we-use">How we use your information</a></li>
+      <li><a href="#data-storage">How your data is stored</a></li>
+      <li><a href="#third-parties">Third-party services</a></li>
+      <li><a href="#your-rights">Your rights and choices</a></li>
+      <li><a href="#children">Children's privacy</a></li>
+      <li><a href="#changes">Changes to this policy</a></li>
+      <li><a href="#contact">Contact us</a></li>
+    </ol>
+  </nav>
+
+  <!-- Content -->
+  <div class="doc-content">
+
+    <section class="doc-section" id="who-we-are">
+      <h2 class="doc-section-title"><span class="doc-section-number">01</span>Who we are</h2>
+      <div class="doc-body">
+        <p>Epilune is a private reading reflection app developed and operated by Aradia Studios, based in Midlothian, Texas, United States. Epilune is available on iOS through the Apple App Store.</p>
+        <p>If you have any questions about this Privacy Policy, you can reach us at <a href="mailto:hello@epilune.app">hello@epilune.app</a>.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="what-we-collect">
+      <h2 class="doc-section-title"><span class="doc-section-number">02</span>What information we collect</h2>
+      <div class="doc-body">
+        <div class="doc-sub-title">Information you provide directly</div>
+        <ul class="doc-list">
+          <li><strong>Account information</strong> — your name and email address when you create an account or sign in with Apple.</li>
+          <li><strong>Reading data</strong> — books you add, reading status, progress, dates started and finished, and format preferences.</li>
+          <li><strong>Reflections and memories</strong> — your post-reading reflections, emotional responses, saved quotes, notes, and personal memories. This content is private to you by default.</li>
+          <li><strong>Reading Seasons</strong> — the names, descriptions, and book groupings you create to mark chapters of your reading life.</li>
+          <li><strong>Profile preferences</strong> — your display name, theme preference, notification settings, and reading format preferences.</li>
+        </ul>
+
+        <div class="doc-sub-title">Information collected automatically</div>
+        <ul class="doc-list">
+          <li><strong>Authentication data</strong> — when you sign in, Firebase Authentication records your user ID and email to verify your identity.</li>
+          <li><strong>Basic usage data</strong> — Firebase may collect minimal technical information such as app version and device type to maintain service stability. We do not use analytics tools to track your behavior in the app.</li>
+        </ul>
+
+        <div class="doc-sub-title">Information we do NOT collect</div>
+        <ul class="doc-list">
+          <li>We do not collect your location.</li>
+          <li>We do not track reading goals or compare your activity to other users.</li>
+          <li>We do not collect any information from your contacts, microphone, or camera unless you explicitly use a feature that requires it.</li>
+          <li>We do not build advertising profiles or sell your data to any third party.</li>
+        </ul>
+
+        <div class="highlight-box">
+          <p><strong>Guest mode:</strong> If you use Epilune as a guest without creating an account, your data is stored only on your device using local storage. It is not sent to our servers. If you uninstall the app, this data is lost.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="how-we-use">
+      <h2 class="doc-section-title"><span class="doc-section-number">03</span>How we use your information</h2>
+      <div class="doc-body">
+        <p>We use the information we collect only to provide, maintain, and improve Epilune for you. Specifically:</p>
+        <ul class="doc-list">
+          <li>To create and manage your account and sync your data across your devices.</li>
+          <li>To display your books, reflections, quotes, and memories back to you within the app.</li>
+          <li>To power features like Resurfacing — showing you old memories at meaningful moments — based entirely on your own data.</li>
+          <li>To process subscription payments through RevenueCat and Apple's App Store.</li>
+          <li>To send you optional notifications you have enabled, such as reading reminders.</li>
+          <li>To respond to support requests you send us.</li>
+        </ul>
+        <p>We do not use your reading data, reflections, or personal content to train AI models, serve advertisements, or share insights with third parties.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="data-storage">
+      <h2 class="doc-section-title"><span class="doc-section-number">04</span>How your data is stored</h2>
+      <div class="doc-body">
+        <p>Epilune stores your data in two places:</p>
+
+        <div class="doc-sub-title">On your device</div>
+        <p>Your books, reflections, quotes, and settings are cached locally on your iPhone using AsyncStorage. This allows Epilune to work offline and load quickly. This data mirrors what is stored in the cloud for signed-in users.</p>
+
+        <div class="doc-sub-title">In the cloud (signed-in users)</div>
+        <p>When you create an account, your data is synced to Google Firebase (Firestore), a secure cloud database. Your data is stored under your unique user ID and is only accessible to you. Firebase is operated by Google LLC and stores data in the United States.</p>
+
+        <div class="highlight-box">
+          <p><strong>Security:</strong> Firestore security rules ensure that only your authenticated account can read or write your data. No other user — and no Epilune employee — can access your private reflections or memories.</p>
+        </div>
+
+        <div class="doc-sub-title">Data retention</div>
+        <p>Your data is retained as long as your account is active. If you delete your account, your data will be permanently removed from our servers within 30 days. You can request deletion at any time by contacting us at <a href="mailto:hello@epilune.app">hello@epilune.app</a>.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="third-parties">
+      <h2 class="doc-section-title"><span class="doc-section-number">05</span>Third-party services</h2>
+      <div class="doc-body">
+        <p>Epilune uses a small number of trusted third-party services to operate. Each is used only for its stated purpose:</p>
+        <ul class="doc-list">
+          <li><strong>Firebase (Google LLC)</strong> — authentication and cloud database. Your data is stored securely in Firestore under your user ID. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase Privacy Policy</a></li>
+          <li><strong>RevenueCat</strong> — subscription and purchase management. RevenueCat processes your subscription status but does not have access to your reading data or reflections. <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a></li>
+          <li><strong>Apple App Store</strong> — app distribution and in-app purchases. Apple processes payment information according to their own privacy policy. <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple Privacy Policy</a></li>
+          <li><strong>Google Books API</strong> — used to search for and retrieve book information (title, author, cover, description). Searches are made from your device but do not include any personal information.</li>
+        </ul>
+        <p>We do not integrate with social networks, advertising networks, or any data brokers.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="your-rights">
+      <h2 class="doc-section-title"><span class="doc-section-number">06</span>Your rights and choices</h2>
+      <div class="doc-body">
+        <p>You are in control of your data. At any time, you can:</p>
+        <ul class="doc-list">
+          <li><strong>Access your data</strong> — all of your books, reflections, quotes, and memories are visible to you in the app at all times.</li>
+          <li><strong>Edit or delete content</strong> — you can edit or delete any book, reflection, quote, or reading season from within the app.</li>
+          <li><strong>Delete your account</strong> — contact us at <a href="mailto:hello@epilune.app">hello@epilune.app</a> to request full account deletion. We will remove your data within 30 days.</li>
+          <li><strong>Manage notifications</strong> — you can enable or disable all notifications in the app's settings or in your iPhone's system settings.</li>
+          <li><strong>Cancel your subscription</strong> — manage or cancel your Epilune Premium subscription at any time through your Apple ID settings.</li>
+          <li><strong>Use the app as a guest</strong> — you may use Epilune without creating an account. In this case, all data stays on your device only.</li>
+        </ul>
+
+        <div class="doc-sub-title">California residents (CCPA)</div>
+        <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act, including the right to know what personal information we collect, the right to delete your personal information, and the right to opt out of the sale of personal information. We do not sell personal information. To exercise your rights, contact us at <a href="mailto:hello@epilune.app">hello@epilune.app</a>.</p>
+
+        <div class="doc-sub-title">EEA and UK residents (GDPR)</div>
+        <p>If you are located in the European Economic Area or the United Kingdom, you have rights under the GDPR including the right to access, rectify, erase, and port your personal data, and the right to object to processing. Our legal basis for processing your data is the performance of our contract with you (providing the Epilune service). Contact us at <a href="mailto:hello@epilune.app">hello@epilune.app</a> to exercise these rights.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="children">
+      <h2 class="doc-section-title"><span class="doc-section-number">07</span>Children's privacy</h2>
+      <div class="doc-body">
+        <p>Epilune is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal information, please contact us at <a href="mailto:hello@epilune.app">hello@epilune.app</a> and we will delete the information promptly.</p>
+        <p>Users between the ages of 13 and 17 may use Epilune with the knowledge and consent of a parent or guardian.</p>
+      </div>
+    </section>
+
+    <section class="doc-section" id="changes">
+      <h2 class="doc-section-title"><span class="doc-section-number">08</span>Changes to this policy</h2>
+      <div class="doc-body">
+        <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page and, for significant changes, notify you through the app or by email.</p>
+        <p>Your continued use of Epilune after a change is posted means you accept the updated policy. If you do not agree, you may stop using the app and request account deletion.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Contact card -->
+  <div class="contact-card" id="contact">
+    <div class="contact-ornament">⌁ ✦ ⌁</div>
+    <h2 class="contact-title">Questions about your privacy?</h2>
+    <p class="contact-body">We're a small, founder-built app and we take privacy seriously. If you have any questions, concerns, or requests about your data, reach out directly.</p>
+    <a href="mailto:hello@epilune.app" class="contact-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      hello@epilune.app
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="doc-footer">
+    <span>© 2025 Epilune · Aradia Studios</span>
+    <div class="doc-footer-links">
+      <a href="/">Home</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Use</a>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
