@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Epilune | Close the book. Keep the feeling.</title>
+  <meta name="description" content="Epilune is a private reading reflection app. Preserve how a book made you feel — the emotions, quotes, characters, and moments that stayed after the final page." />
+  <meta name="theme-color" content="#f7f3fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #f7f4f9;
+      --background-soft: #efebf4;
+      --background-deep: #e7e0ee;
+      --surface: rgba(255, 252, 255, 0.9);
+      --surface-solid: #fffcff;
+      --surface-tint: #f3eef6;
+      --text-primary: #292431;
+      --text-secondary: #716979;
+      --text-muted: #9f96a5;
+      --text-inverse: #fffaff;
+      --primary: #67546f;
+      --primary-dark: #514158;
+      --primary-light: #8d7897;
+      --wisteria: #c9bbd2;
+      --moonstone: #8b9bad;
+      --apricot: #d7a18f;
+      --champagne: #c1a575;
+      --border: rgba(103, 84, 111, 0.15);
+      --border-strong: rgba(103, 84, 111, 0.25);
+      --shadow-soft: 0 20px 60px rgba(69, 52, 78, 0.1);
+      --shadow-card: 0 14px 40px rgba(69, 52, 78, 0.09);
+      --shadow-button: 0 12px 30px rgba(81, 65, 88, 0.2);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+      --max-width: 1180px;
+      --radius-small: 14px;
+      --radius-medium: 22px;
+      --radius-large: 32px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text-primary);
+      background:
+        radial-gradient(circle at 82% 8%, rgba(201, 187, 210, 0.35), transparent 28rem),
+        radial-gradient(circle at 8% 40%, rgba(215, 161, 143, 0.12), transparent 24rem),
+        linear-gradient(180deg, #faf8fb 0%, #f5f1f7 48%, #eee9f3 100%);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: min(calc(100% - 40px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* ── NAV ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid transparent;
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .site-header.scrolled {
+      border-color: var(--border);
+      background: rgba(250, 248, 251, 0.86);
+      box-shadow: 0 10px 30px rgba(65, 48, 74, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px;
+      display: grid; place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      color: var(--primary);
+      background: rgba(255, 252, 255, 0.78);
+      box-shadow: 0 8px 22px rgba(69, 52, 78, 0.08);
+    }
+    .brand-mark svg { width: 24px; height: 24px; }
+    .brand-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; letter-spacing: 0.18em; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--text-secondary); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a { transition: color 160ms ease; }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-cta {
+      min-height: 46px; padding: 0 20px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: var(--radius-pill);
+      color: var(--text-inverse) !important;
+      background: var(--primary);
+      box-shadow: var(--shadow-button);
+      transition: background 160ms ease;
+    }
+    .nav-cta:hover { background: var(--primary-dark); }
+    .menu-button {
+      width: 46px; height: 46px;
+      display: none; align-items: center; justify-content: center;
+      border: 1px solid var(--border); border-radius: 50%;
+      color: var(--text-primary);
+      background: rgba(255, 252, 255, 0.82);
+      cursor: pointer;
+    }
+    .menu-button span,
+    .menu-button span::before,
+    .menu-button span::after {
+      width: 19px; height: 1.5px; display: block;
+      border-radius: 10px; background: currentColor;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+    .menu-button span { position: relative; }
+    .menu-button span::before,
+    .menu-button span::after { content: ""; position: absolute; left: 0; }
+    .menu-button span::before { top: -6px; }
+    .menu-button span::after { top: 6px; }
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0; z-index: 99;
+      padding: 100px 24px 40px;
+      flex-direction: column; gap: 10px;
+      background: rgba(247, 244, 249, 0.97);
+      backdrop-filter: blur(20px);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 16px 20px;
+      border-radius: var(--radius-small);
+      font-size: 1.15rem; font-weight: 500;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .mobile-menu a:hover { background: var(--surface-tint); }
+
+    /* ── DECORATIVE ── */
+    .page-shell { position: relative; overflow: hidden; }
+    .background-moon {
+      position: absolute; top: 90px; right: -130px;
+      width: 430px; height: 430px; border-radius: 50%;
+      opacity: 0.35; pointer-events: none;
+      background: radial-gradient(circle at 35% 32%, rgba(255,255,255,0.95), rgba(225,216,235,0.55) 52%, rgba(190,175,204,0.26) 72%, transparent 73%);
+      filter: blur(0.2px);
+    }
+    .background-moon::after {
+      content: ""; position: absolute;
+      top: -25px; left: -70px;
+      width: 410px; height: 410px;
+      border-radius: 50%; background: #faf8fb;
+    }
+    .sparkle {
+      position: absolute; z-index: 0;
+      width: 18px; height: 18px;
+      pointer-events: none; opacity: 0.65;
+    }
+    .sparkle::before, .sparkle::after {
+      content: ""; position: absolute;
+      inset: 50% auto auto 50%; border-radius: 999px;
+      background: var(--champagne); transform: translate(-50%, -50%);
+    }
+    .sparkle::before { width: 2px; height: 18px; }
+    .sparkle::after { width: 18px; height: 2px; }
+    .sparkle-one { top: 220px; left: 6%; }
+    .sparkle-two { top: 470px; right: 8%; transform: scale(0.7); }
+    .sparkle-three { top: 760px; left: 13%; transform: scale(0.45); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 84px);
+      padding: 72px 0 100px;
+      display: flex; align-items: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(390px, 0.96fr);
+      align-items: center; gap: 70px;
+    }
+    .eyebrow {
+      margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 12px;
+      color: var(--primary-light);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.26em; text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 30px; height: 1px; background: var(--wisteria); }
+    .hero h1 {
+      max-width: 760px;
+      font-family: var(--serif);
+      font-size: clamp(3.25rem, 6vw, 6.8rem);
+      font-weight: 500; line-height: 0.98; letter-spacing: -0.045em;
+    }
+    .hero h1 em { color: var(--primary-light); font-style: normal; font-weight: 500; }
+    .hero-copy {
+      max-width: 630px; margin-top: 30px;
+      color: var(--text-secondary);
+      font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.75;
+    }
+    .hero-actions { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .button {
+      min-height: 56px; padding: 0 26px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      border: 1px solid transparent; border-radius: 17px; font-weight: 600;
+      transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+    .button:hover, .button:focus-visible { transform: translateY(-2px); }
+    .button-primary {
+      color: var(--text-inverse);
+      background: linear-gradient(135deg, var(--primary), #765f7e);
+      box-shadow: var(--shadow-button);
+    }
+    .button-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); box-shadow: 0 16px 36px rgba(81,65,88,0.25); }
+    .button-secondary {
+      border-color: var(--border-strong); color: var(--text-primary);
+      background: rgba(255, 252, 255, 0.72); backdrop-filter: blur(14px);
+    }
+    .button-secondary:hover { background: var(--surface-solid); border-color: var(--primary-light); }
+    .button svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .hero-note {
+      margin-top: 22px; display: flex; align-items: center; gap: 9px;
+      color: var(--text-muted); font-size: 0.84rem;
+    }
+    .hero-note svg { width: 17px; height: 17px; color: var(--primary-light); flex-shrink: 0; }
+
+    /* ── PHONE MOCKUP ── */
+    .phone-stage {
+      position: relative; min-height: 650px;
+      display: grid; place-items: center;
+    }
+    .phone-halo {
+      position: absolute; width: 510px; height: 510px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,187,210,0.35), rgba(239,235,244,0.08) 55%, transparent 72%);
+      filter: blur(3px);
+    }
+    .phone {
+      position: relative; z-index: 2;
+      width: min(350px, 86vw);
+      aspect-ratio: 0.505;
+      padding: 10px; overflow: hidden;
+      border: 2px solid rgba(35, 31, 40, 0.75);
+      border-radius: 56px; background: #17151b;
+      box-shadow: 0 42px 90px rgba(55,41,64,0.28), 0 10px 24px rgba(55,41,64,0.15);
+      transform: rotate(2.2deg);
+    }
+    .phone-screen {
+      position: relative; width: 100%; height: 100%;
+      overflow: hidden; border-radius: 46px;
+      background: linear-gradient(rgba(249,246,250,0.12), rgba(249,246,250,0.12)),
+        url("assets/homescreen-epilune-background.png") center / cover no-repeat, #f7f4f9;
+    }
+    .phone-notch {
+      position: absolute; z-index: 5;
+      top: 13px; left: 50%;
+      width: 108px; height: 31px;
+      border-radius: 20px; background: #09090a;
+      transform: translateX(-50%);
+    }
+    .phone-content {
+      height: 100%; padding: 68px 18px 78px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .phone-greeting { color: var(--primary-light); font-size: 0.59rem; font-weight: 700; letter-spacing: 0.28em; }
+    .phone-title { margin-top: -8px; font-family: var(--serif); font-size: 1.55rem; line-height: 1.05; }
+    .phone-subtitle { margin-top: -8px; color: var(--text-secondary); font-size: 0.75rem; }
+    .phone-section-title { margin-top: 6px; display: flex; align-items: center; justify-content: space-between; font-family: var(--serif); font-size: 1.05rem; }
+    .phone-section-title span { font-family: var(--sans); color: var(--primary); font-size: 0.63rem; font-weight: 600; }
+    .book-card-preview {
+      padding: 13px; display: grid; grid-template-columns: 78px 1fr; gap: 13px;
+      border: 1px solid var(--border); border-radius: 21px;
+      background: rgba(255, 252, 255, 0.92);
+      box-shadow: 0 12px 28px rgba(69, 52, 78, 0.08);
+    }
+    .mini-cover {
+      min-height: 116px; padding: 12px 8px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px; color: #fff;
+      background: linear-gradient(rgba(31,28,36,0.18), rgba(31,28,36,0.2)), linear-gradient(145deg, #71806d, #2f4c47 56%, #1d2b2b);
+      font-family: var(--serif); font-size: 0.72rem; text-align: center;
+      box-shadow: 0 8px 18px rgba(36,31,42,0.18);
+    }
+    .mini-status { display: inline-block; padding: 4px 8px; border-radius: var(--radius-pill); color: var(--primary); background: var(--surface-tint); font-size: 0.51rem; font-weight: 700; letter-spacing: 0.08em; }
+    .mini-book-title { margin-top: 8px; font-family: var(--serif); font-size: 1rem; line-height: 1.15; }
+    .mini-author { margin-top: 3px; color: var(--text-secondary); font-size: 0.66rem; }
+    .mini-progress { height: 4px; margin-top: 13px; overflow: hidden; border-radius: 99px; background: #e9e3ec; }
+    .mini-progress span { width: 58%; height: 100%; display: block; border-radius: inherit; background: var(--primary); }
+    .mini-progress-label { margin-top: 6px; color: var(--text-muted); font-size: 0.58rem; }
+    .memory-preview {
+      min-height: 118px; padding: 16px;
+      position: relative; overflow: hidden;
+      border: 1px solid var(--border); border-radius: 21px;
+      background: rgba(255, 252, 255, 0.92);
+      box-shadow: 0 12px 28px rgba(69, 52, 78, 0.08);
+    }
+    .memory-preview::after {
+      content: ""; position: absolute; right: -20px; bottom: -40px;
+      width: 160px; height: 145px; opacity: 0.58;
+      background: radial-gradient(circle at 40% 38%, rgba(201,187,210,0.58), transparent 36%), radial-gradient(circle at 70% 60%, rgba(139,155,173,0.23), transparent 48%);
+      filter: blur(2px);
+    }
+    .memory-preview strong { position: relative; z-index: 1; display: block; font-family: var(--serif); font-size: 0.91rem; }
+    .memory-preview p { position: relative; z-index: 1; max-width: 170px; margin-top: 8px; color: var(--text-secondary); font-size: 0.64rem; line-height: 1.55; }
+    .phone-tabs {
+      position: absolute; z-index: 4; right: 10px; bottom: 10px; left: 10px;
+      height: 65px; padding: 0 15px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--border); border-radius: 0 0 45px 45px;
+      background: rgba(255, 252, 255, 0.94); backdrop-filter: blur(14px);
+    }
+    .phone-tab { display: grid; justify-items: center; gap: 4px; color: var(--text-muted); font-size: 0.48rem; font-weight: 600; }
+    .phone-tab svg { width: 18px; height: 18px; }
+    .phone-tab.active { color: var(--primary); }
+    .floating-card {
+      position: absolute; z-index: 3; max-width: 205px; padding: 15px 17px;
+      border: 1px solid rgba(255,255,255,0.75); border-radius: 18px;
+      background: rgba(255, 252, 255, 0.78);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .floating-card-one { top: 125px; right: -12px; }
+    .floating-card-two { left: -22px; bottom: 125px; }
+    .floating-card-label { color: var(--primary-light); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .floating-card-text { margin-top: 5px; font-family: var(--serif); font-size: 0.95rem; line-height: 1.35; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 110px 0; }
+    .section-soft {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,252,255,0) 0%, rgba(239,235,244,0.5) 30%, rgba(239,235,244,0.5) 70%, rgba(255,252,255,0) 100%);
+    }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+    .section-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 18px;
+      color: var(--primary-light); font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .section-eyebrow::before, .section-eyebrow::after { content: ""; width: 24px; height: 1px; background: var(--wisteria); }
+    .section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; }
+    .section-title em { color: var(--primary-light); font-style: italic; }
+    .section-body { margin-top: 18px; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.75; }
+
+    /* ── FEATURES GRID ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-large);
+      background: rgba(255, 252, 255, 0.72);
+      backdrop-filter: blur(14px);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--border-strong); }
+    .feature-icon {
+      width: 52px; height: 52px; margin-bottom: 22px;
+      display: grid; place-items: center;
+      border: 1px solid var(--border); border-radius: 14px;
+      color: var(--primary); background: var(--surface-tint);
+    }
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; margin-bottom: 10px; }
+    .feature-body { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+
+    /* ── HOW IT WORKS ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px; counter-reset: steps;
+    }
+    .step-card {
+      padding: 36px 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-large);
+      background: rgba(255,252,255,0.6);
+      counter-increment: steps;
+      position: relative;
+    }
+    .step-card::before {
+      content: "0" counter(steps);
+      position: absolute; top: 28px; right: 28px;
+      font-family: var(--serif); font-size: 2.2rem; font-weight: 600;
+      color: var(--wisteria); opacity: 0.55;
+    }
+    .step-title { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin-bottom: 12px; }
+    .step-body { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.7; }
+
+    /* ── QUOTE PULL ── */
+    .quote-pull {
+      padding: 80px 0;
+      text-align: center;
+    }
+    .quote-pull blockquote {
+      max-width: 780px; margin: 0 auto;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-weight: 500; font-style: italic;
+      line-height: 1.35; color: var(--text-primary);
+    }
+    .quote-pull blockquote::before { content: "\201C"; color: var(--wisteria); }
+    .quote-pull blockquote::after { content: "\201D"; color: var(--wisteria); }
+    .quote-attribution { margin-top: 24px; color: var(--text-muted); font-size: 0.88rem; letter-spacing: 0.08em; }
+
+    /* ── PRIVACY SECTION ── */
+    .privacy-strip {
+      padding: 80px 0;
+    }
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .privacy-card {
+      padding: 28px 30px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-medium);
+      background: rgba(255,252,255,0.65);
+      display: flex; gap: 18px; align-items: flex-start;
+    }
+    .privacy-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      color: var(--primary); background: var(--surface-tint);
+    }
+    .privacy-icon svg { width: 20px; height: 20px; }
+    .privacy-title { font-weight: 600; font-size: 0.98rem; margin-bottom: 6px; }
+    .privacy-body { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.65; }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px; max-width: 760px; margin: 0 auto;
+    }
+    .pricing-card {
+      padding: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-large);
+      background: rgba(255,252,255,0.72);
+      position: relative;
+    }
+    .pricing-card.featured {
+      border-color: var(--primary);
+      background: linear-gradient(145deg, rgba(255,252,255,0.92), rgba(243,238,246,0.85));
+      box-shadow: var(--shadow-card);
+    }
+    .pricing-badge {
+      position: absolute; top: -14px; left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 16px; border-radius: var(--radius-pill);
+      background: var(--primary); color: var(--text-inverse);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
+    .pricing-plan { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--primary-light); margin-bottom: 14px; }
+    .pricing-price { font-family: var(--serif); font-size: 3rem; font-weight: 600; line-height: 1; }
+    .pricing-price span { font-family: var(--sans); font-size: 1rem; font-weight: 400; color: var(--text-secondary); }
+    .pricing-desc { margin-top: 10px; color: var(--text-secondary); font-size: 0.9rem; }
+    .pricing-divider { height: 1px; background: var(--border); margin: 24px 0; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.93rem; color: var(--text-secondary); }
+    .pricing-features li::before { content: "✓"; color: var(--primary); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+    .pricing-features li.muted { opacity: 0.5; }
+    .pricing-features li.muted::before { content: "—"; }
+    .pricing-cta { margin-top: 28px; width: 100%; }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      padding: 120px 0;
+      text-align: center;
+    }
+    .cta-inner {
+      max-width: 680px; margin: 0 auto;
+      padding: 72px 56px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-large);
+      background: rgba(255,252,255,0.72);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow-soft);
+    }
+    .cta-ornament { color: var(--champagne); font-family: var(--serif); font-size: 2rem; letter-spacing: 0.3em; margin-bottom: 24px; }
+    .cta-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 18px; }
+    .cta-body { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.75; max-width: 500px; margin: 0 auto 36px; }
+    .cta-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .cta-note { margin-top: 22px; color: var(--text-muted); font-size: 0.84rem; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      padding: 60px 0 40px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: flex-start;
+      gap: 40px;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-tagline { margin-top: 12px; color: var(--text-secondary); font-size: 0.9rem; line-height: 1.65; }
+    .footer-links { display: flex; gap: 48px; flex-wrap: wrap; }
+    .footer-col-title { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+    .footer-col-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col-links a { font-size: 0.92rem; color: var(--text-secondary); transition: color 160ms; }
+    .footer-col-links a:hover { color: var(--primary); }
+    .footer-bottom {
+      margin-top: 48px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center;
+      gap: 12px;
+      color: var(--text-muted); font-size: 0.84rem;
+    }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { color: var(--text-muted); transition: color 160ms; }
+    .footer-bottom-links a:hover { color: var(--primary); }
+
+    /* ── SCROLL FADE ── */
+    .fade-in {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+      .phone-stage { min-height: 500px; }
+      .floating-card-one, .floating-card-two { display: none; }
+      .privacy-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-button { display: flex; }
+      .section { padding: 72px 0; }
+      .cta-inner { padding: 48px 28px; }
+      .footer-links { gap: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header" id="site-header">
+  <div class="container">
+    <nav class="nav">
+      <a href="#" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </div>
+        <span class="brand-name">EPILUNE</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <a href="#download" class="nav-cta">Download</a>
+      <button class="menu-button" id="menu-btn" aria-label="Open menu">
+        <span></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#features" onclick="closeMobileMenu()">Features</a>
+  <a href="#how-it-works" onclick="closeMobileMenu()">How it works</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#download" onclick="closeMobileMenu()" style="background: var(--primary); color: var(--text-inverse); border-color: var(--primary);">Download the app</a>
+</div>
+
+<!-- ── HERO ── -->
+<div class="page-shell">
+  <div class="background-moon"></div>
+  <div class="sparkle sparkle-one"></div>
+  <div class="sparkle sparkle-two"></div>
+  <div class="sparkle sparkle-three"></div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy-col">
+          <div class="eyebrow">Private · Reflective · Yours</div>
+          <h1>Your books deserve more than<br><em>a rating.</em></h1>
+          <p class="hero-copy">
+            Epilune is a private reading reflection app. Capture how a book made you feel — the emotions, quotes, characters, and moments that stayed long after the final page.
+          </p>
+          <div class="hero-actions">
+            <a href="#download" class="button button-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              Download on iOS
+            </a>
+            <a href="#features" class="button button-secondary">See what's inside</a>
+          </div>
+          <p class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Private by default. Your reflections are never shared.
+          </p>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-halo"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="phone-content">
+                <div class="phone-greeting">GOOD EVENING</div>
+                <div class="phone-title">Good evening, Reader</div>
+                <div class="phone-subtitle">What story are you carrying with you?</div>
+                <div class="phone-section-title">Currently Reading <span>Update ›</span></div>
+                <div class="book-card-preview">
+                  <div class="mini-cover">The Spellshop</div>
+                  <div class="mini-card-content">
+                    <span class="mini-status">READING</span>
+                    <div class="mini-book-title">The Spellshop</div>
+                    <div class="mini-author">Sarah Beth Durst</div>
+                    <div class="mini-progress"><span></span></div>
+                    <div class="mini-progress-label">Page 184 of 312 · 59%</div>
+                  </div>
+                </div>
+                <div class="phone-section-title">Recently Closed <span>View All ›</span></div>
+                <div class="memory-preview">
+                  <strong>A Map of Soft Departures</strong>
+                  <p>It left me thinking about houses as containers for everything people cannot say.</p>
+                </div>
+              </div>
+              <div class="phone-tabs">
+                <div class="phone-tab active">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  Home
+                </div>
+                <div class="phone-tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+                  Library
+                </div>
+                <div class="phone-tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                  Reflect
+                </div>
+                <div class="phone-tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  Memories
+                </div>
+                <div class="phone-tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  Profile
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card floating-card-one">
+            <div class="floating-card-label">Reading Season</div>
+            <div class="floating-card-text">A Summer of Quiet Transformations</div>
+          </div>
+          <div class="floating-card floating-card-two">
+            <div class="floating-card-label">Saved Quote</div>
+            <div class="floating-card-text">"It left me thinking about houses as containers for everything people cannot say."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── FEATURES ── -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">What Epilune does</div>
+      <h2 class="section-title">Not a tracker. A <em>keeper.</em></h2>
+      <p class="section-body">Goodreads tracks what you read. Epilune preserves who you were when you read it.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </div>
+        <div class="feature-title">Post-Reading Reflections</div>
+        <p class="feature-body">After the final page, Epilune gently guides you through a private reflection — your feelings, what stayed, a quote, a character, where you were in life. Not a review. A memory.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="feature-title">Book Memory Capsules</div>
+        <p class="feature-body">Every finished book becomes a private capsule — cover, dates, emotional mood, favorite quote, your reflection, even a note to your future self. A time capsule for stories.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="feature-title">Reading Seasons</div>
+        <p class="feature-body">Group books by the chapter of life you were in. Name it. Describe the mood. Epilune will remind you of it years later when you need to remember who you were then.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+        </div>
+        <div class="feature-title">Saved Quotes</div>
+        <p class="feature-body">Save any line that felt like it was written for you. Add why it mattered, the page number, your personal meaning. Your quotes are searchable, filterable, and always yours.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        </div>
+        <div class="feature-title">Resurfacing</div>
+        <p class="feature-body">"One year ago, you finished…" Epilune resurfaces old memories at meaningful moments — a book from a season of change, a quote you saved six months ago, a story you loved.</p>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="feature-title">Reading Insights</div>
+        <p class="feature-body">See your reading patterns — top genres, most-felt emotions, pages read, books finished this year. Not to compete. Just to know yourself a little better.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUOTE PULL ── -->
+<div class="quote-pull fade-in">
+  <div class="container">
+    <blockquote>The books you remember most aren't the ones with the best plots. They're the ones that found you at the right moment.</blockquote>
+    <div class="quote-attribution">— The idea behind Epilune</div>
+  </div>
+</div>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="section section-soft" id="how-it-works">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">How it works</div>
+      <h2 class="section-title">Three minutes. A memory <em>forever.</em></h2>
+      <p class="section-body">Epilune doesn't feel like work. It feels like sitting with a book a little longer before letting it go.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-in">
+        <div class="step-title">Add your book</div>
+        <p class="step-body">Search Google Books to add any title with its real cover, author, and description. Set your status — reading, want to read, or finished — and track your progress as you go.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-title">Close it with intention</div>
+        <p class="step-body">When you finish, Epilune walks you through a gentle reflection. How did it leave you feeling? What stayed? Was there a line worth keeping? Where were you in life?</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-title">Build your memory</div>
+        <p class="step-body">Your answers become a private Book Memory Capsule — emotions, quotes, reflection, characters, and context. The full emotional record of one story in your life.</p>
+      </div>
+      <div class="step-card fade-in">
+        <div class="step-title">Find it again</div>
+        <p class="step-body">Epilune resurfaces memories when you least expect it. A book from a year ago. A quote from a hard season. A story that helped you become who you are now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRIVACY ── -->
+<section class="section privacy-strip" id="privacy">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Private by design</div>
+      <h2 class="section-title">Your reading life is <em>yours.</em></h2>
+      <p class="section-body">Epilune will never pressure you to post, share, or perform your reading. This is a space for you alone.</p>
+    </div>
+    <div class="privacy-grid fade-in">
+      <div class="privacy-card">
+        <div class="privacy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div>
+          <div class="privacy-title">Private by default</div>
+          <div class="privacy-body">Every reflection, quote, and memory is private unless you choose otherwise. No public profiles. No social feed.</div>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="privacy-title">No reading goals pressure</div>
+          <div class="privacy-body">Epilune will never show you a reading challenge, compare your stats, or suggest you're falling behind. Read at your own pace.</div>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93 19.07 19.07"/></svg>
+        </div>
+        <div>
+          <div class="privacy-title">No ads, ever</div>
+          <div class="privacy-body">Epilune is supported by a simple subscription. Your data is never sold, your reading never targeted.</div>
+        </div>
+      </div>
+      <div class="privacy-card">
+        <div class="privacy-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div>
+          <div class="privacy-title">Your data, your library</div>
+          <div class="privacy-body">Everything syncs to your private cloud account via Firebase. Export anytime. Delete anytime. It's your reading life, not ours.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="section section-soft" id="pricing">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Simple pricing</div>
+      <h2 class="section-title">Start free. Go deeper <em>anytime.</em></h2>
+      <p class="section-body">Epilune is free to try. Premium unlocks unlimited memories, seasons, and more.</p>
+    </div>
+    <div class="pricing-grid fade-in">
+      <div class="pricing-card">
+        <div class="pricing-plan">Free</div>
+        <div class="pricing-price">$0<span> forever</span></div>
+        <div class="pricing-desc">Everything you need to start preserving your reading life.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Add unlimited books</li>
+          <li>Post-reading reflections</li>
+          <li>Save quotes</li>
+          <li>Book Memory Capsules</li>
+          <li>Google Books search</li>
+          <li class="muted">Reading Seasons</li>
+          <li class="muted">Annual Review</li>
+          <li class="muted">PDF exports</li>
+        </ul>
+        <a href="#download" class="button button-secondary pricing-cta" style="justify-content: center;">Get started free</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">BEST VALUE</div>
+        <div class="pricing-plan">Premium Annual</div>
+        <div class="pricing-price">$49.99<span> / year</span></div>
+        <div class="pricing-desc">The full Epilune experience. Less than $4.17/month.</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Everything in Free</li>
+          <li>Unlimited Reading Seasons</li>
+          <li>Annual Review</li>
+          <li>PDF exports</li>
+          <li>Premium sharing templates</li>
+          <li>Voice reflections</li>
+          <li>Cloud backup</li>
+          <li>Early access to new features</li>
+        </ul>
+        <a href="#download" class="button button-primary pricing-cta" style="justify-content: center;">Start Premium</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: 24px; color: var(--text-muted); font-size: 0.84rem;">Monthly plan also available at $6.99/month. Cancel anytime.</p>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="download">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div class="cta-ornament">⌁ ✦ ⌁</div>
+      <h2 class="cta-title">Close the book.<br>Keep the feeling.</h2>
+      <p class="cta-body">Your reading life deserves more than a star rating. Epilune is where the stories that shaped you are kept safe.</p>
+      <div class="cta-buttons">
+        <a href="https://apps.apple.com" class="button button-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          Download on App Store
+        </a>
+      </div>
+      <p class="cta-note">Free to download · iOS · Private by default</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </div>
+          <span class="brand-name">EPILUNE</span>
+        </a>
+        <p class="footer-tagline">A private reading reflection app for the books that shaped you.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <div class="footer-col-title">App</div>
+          <div class="footer-col-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#download">Download</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <div class="footer-col-links">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Use</a>
+            <a href="mailto:hello@epilune.app">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Epilune. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="mailto:hello@epilune.app">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky header
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    document.body.classList.toggle('menu-open', open);
+  });
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    document.body.classList.remove('menu-open');
+  }
+
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
